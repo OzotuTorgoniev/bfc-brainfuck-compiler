@@ -98,8 +98,52 @@ void compile(const char *input_file, const char *output_bin) {
     system("rm -f out.asm out.o");
 }
 
+static void print_help(const char *prog) {
+    printf(
+        "Brainfuck Compiler (bfc)\n"
+        "\n"
+        "Usage:\n"
+        "    %s <input.bf> <output>\n"
+        "\n"
+        "Options:\n"
+        "    -h, --help      Show this help message\n"
+        "    -v, --version   Show compiler version\n"
+        "\n"
+        "Examples:\n"
+        "    bfc hello.bf hello\n"
+        "    bfc examples/hello.bf hello\n"
+        "\n"
+        "Comments:\n"
+        "    This compiler supports comments using ';'.\n"
+        "    Everything after ';' until the end of the line is ignored.\n",
+        prog
+    );
+}
+
 int main(int argc, char **argv) {
-    if (argc != 3) return 1;
+
+    if (argc == 2) {
+
+        if (!strcmp(argv[1], "-h") ||
+            !strcmp(argv[1], "--help")) {
+
+            print_help(argv[0]);
+            return 0;
+        }
+
+        if (!strcmp(argv[1], "-v") ||
+            !strcmp(argv[1], "--version")) {
+
+            puts("bfc 1.0.1");
+            return 0;
+        }
+    }
+
+    if (argc != 3) {
+        print_help(argv[0]);
+        return 1;
+    }
+
     compile(argv[1], argv[2]);
     return 0;
 }
